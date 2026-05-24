@@ -1,0 +1,30 @@
+<div class="container">
+
+  <h1>Event Management App</h1>
+
+  <input
+    type="text"
+    placeholder="Event Name"
+    [(ngModel)]="eventName"
+  >
+
+  <input
+    type="date"
+    [(ngModel)]="eventDate"
+  >
+
+  <button (click)="addNewEvent()">
+    Add Event
+  </button>
+
+  <hr>
+
+  <h2>Events List</h2>
+
+  <ul>
+    <li *ngFor="let event of (events$ | async)">
+      {{ event.name }} - {{ event.date }}
+    </li>
+  </ul>
+
+</div>
